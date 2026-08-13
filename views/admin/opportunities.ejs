@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Admin: opportunities' }) %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <section class="px-5 py-10">
+    <div class="mx-auto max-w-7xl">
+      <p class="section-eyebrow">Internal — not linked for end users</p>
+      <h1 class="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">All opportunities (<%= opportunities.length %>)</h1>
+
+      <div class="mt-6 overflow-x-auto rounded-card bg-white shadow-card">
+        <table class="w-full min-w-[900px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-ink/10 bg-ink/5 text-xs font-mono uppercase tracking-wide text-ink/50">
+              <th class="px-4 py-3">Title</th>
+              <th class="px-4 py-3">Type</th>
+              <th class="px-4 py-3">Scope</th>
+              <th class="px-4 py-3">Field</th>
+              <th class="px-4 py-3">Level</th>
+              <th class="px-4 py-3">Deadline</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% opportunities.forEach(function(o) { %>
+              <tr class="border-b border-ink/5 align-top hover:bg-paper-dim/40">
+                <td class="max-w-xs px-4 py-3 font-medium text-ink"><%= o.title %><br/><span class="text-xs text-ink/40"><%= o.provider_name %></span></td>
+                <td class="px-4 py-3 capitalize"><%= o.type %></td>
+                <td class="px-4 py-3"><%= o.country_scope %></td>
+                <td class="max-w-[160px] px-4 py-3 text-xs text-ink/60"><%= o.field_of_study %></td>
+                <td class="max-w-[160px] px-4 py-3 text-xs text-ink/60"><%= o.education_level %></td>
+                <td class="px-4 py-3 font-mono text-xs"><%= formatHumanDate(o.application_deadline) %></td>
+                <td class="px-4 py-3">
+                  <span class="chip <%= o.verification_status === 'verified' ? 'bg-emerald text-white' : 'bg-ink/10 text-ink/60' %>"><%= o.verification_status %></span>
+                </td>
+                <td class="px-4 py-3 text-xs text-ink/50"><%= o.source_type %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "optivance",
+  "version": "0.2.0",
+  "description": "OPTIVANCE — helping Nigerian students discover scholarships, internships, fellowships, conferences and webinars.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently -k -n TAILWIND,SERVER -c yellow,green \"npm:css:watch\" \"nodemon server.js\"",
+    "start": "npm run css:build && node server.js",
+    "css:build": "tailwindcss -i ./src/input.css -o ./public/css/style.css --minify",
+    "css:watch": "tailwindcss -i ./src/input.css -o ./public/css/style.css --watch",
+    "seed": "node db/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "nodemon": "^3.1.7",
+    "tailwindcss": "^3.4.13"
+  }
+}

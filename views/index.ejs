@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="overflow-x-hidden">
+  <%- include('partials/nav') %>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden bg-ink px-5 pb-24 pt-16 sm:pt-20">
+    <!-- decorative grid + blobs -->
+    <div class="absolute inset-0 bg-hero-grid bg-[size:42px_42px] opacity-40"></div>
+    <div class="blob -right-16 -top-16 h-80 w-80 bg-emerald/25"></div>
+    <div class="blob -left-24 top-52 h-72 w-72 bg-gold/15" style="animation-delay:-4s"></div>
+    <div class="blob left-1/2 bottom-0 h-64 w-64 bg-violet/15" style="animation-delay:-9s"></div>
+
+    <div class="relative mx-auto max-w-3xl text-center">
+      <span class="section-eyebrow reveal inline-flex items-center gap-2 rounded-chip border border-paper/10 bg-white/5 px-4 py-1.5 text-gold backdrop-blur">
+        🇳🇬 Built for Nigerian students
+      </span>
+
+      <h1 class="reveal mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-paper sm:text-5xl md:text-6xl" data-delay="80">
+        Never miss a
+        <span class="relative inline-block shimmer-text">
+          scholarship
+          <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,8 Q50,0 100,6 T200,4" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>,
+        internship, or fellowship you actually qualify for.
+      </h1>
+
+      <p class="reveal mx-auto mt-6 max-w-xl text-base leading-relaxed text-paper/65 sm:text-lg" data-delay="140">
+        From state and federal Nigerian scholarships to Chevening, Fulbright and the Mastercard Foundation —
+        we match you to what fits, and remind you before the deadline passes.
+      </p>
+
+      <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" data-delay="200">
+        <a href="/quiz" class="btn-primary w-full sm:w-auto">
+          Find opportunities for me
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/for-institutions" class="btn-ghost-dark w-full sm:w-auto">
+          I'm listing an opportunity
+        </a>
+      </div>
+      <p class="reveal mt-4 text-xs font-mono text-paper/40" data-delay="240">Takes under 90 seconds · no account needed</p>
+
+      <!-- trust row -->
+      <div class="reveal mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center" data-delay="280">
+        <div class="flex -space-x-3">
+          <% const initials = [['A','#17B368'],['C','#F2A93B'],['O','#E1503D'],['B','#7C6BF2']]; %>
+          <% initials.forEach(function(p) { %>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink text-xs font-bold text-white" style="background:<%= p[1] %>"><%= p[0] %></span>
+          <% }) %>
+        </div>
+        <p class="text-xs text-paper/55 sm:text-sm">
+          Joined by students across <span class="font-semibold text-paper/80">37 states</span> already tracking deadlines
+        </p>
+      </div>
+    </div>
+
+    <!-- floating opportunity chips (decorative, desktop-visible) -->
+    <div class="pointer-events-none absolute left-[6%] top-[22%] hidden animate-floatY rounded-2xl border border-paper/10 bg-white/5 px-4 py-3 text-xs text-paper backdrop-blur lg:block" style="--tilt:-4deg">
+      🎓 Chevening Scholarship <span class="ml-1 rounded-chip bg-coral px-2 py-0.5 font-mono text-[10px] text-white">12d left</span>
+    </div>
+    <div class="pointer-events-none absolute right-[7%] top-[18%] hidden animate-floatYSlow rounded-2xl border border-paper/10 bg-white/5 px-4 py-3 text-xs text-paper backdrop-blur lg:block" style="--tilt:3deg; animation-delay:-2s">
+      💼 Internship matched — 92% fit
+    </div>
+    <div class="pointer-events-none absolute left-[12%] bottom-[6%] hidden animate-floatY rounded-2xl border border-paper/10 bg-white/5 px-4 py-3 text-xs text-paper backdrop-blur lg:block" style="--tilt:2deg; animation-delay:-5s">
+      ✅ Saved to shortlist
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE — signature element ============ -->
+  <section class="relative overflow-hidden border-y border-ink/10 bg-ink py-4" aria-label="Opportunity categories">
+    <div class="flex w-max animate-marquee gap-3">
+      <% const chips = ['🎓 Scholarships','💼 Internships','🌍 Fellowships','🎤 Conferences','📚 Seminars','🖥️ Webinars','🎓 Scholarships','💼 Internships','🌍 Fellowships','🎤 Conferences','📚 Seminars','🖥️ Webinars']; %>
+      <% chips.forEach(function(c) { %>
+        <span class="chip whitespace-nowrap bg-white/10 px-4 py-2 text-sm text-paper transition-colors hover:bg-white/20"><%= c %></span>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- ============ STATS STRIP ============ -->
+  <section class="px-5 py-14">
+    <div class="mx-auto grid max-w-4xl grid-cols-3 gap-4 text-center">
+      <div class="reveal-scale">
+        <p class="font-display text-3xl font-extrabold text-emerald sm:text-4xl"><span data-counter="30" data-suffix="+">0+</span></p>
+        <p class="mt-1 text-xs text-ink/55 sm:text-sm">opportunities tracked</p>
+      </div>
+      <div class="reveal-scale" data-delay="100">
+        <p class="font-display text-3xl font-extrabold text-gold-deep sm:text-4xl"><span data-counter="37">0</span></p>
+        <p class="mt-1 text-xs text-ink/55 sm:text-sm">states + FCT covered</p>
+      </div>
+      <div class="reveal-scale" data-delay="200">
+        <p class="font-display text-3xl font-extrabold text-coral sm:text-4xl"><span data-counter="90" data-suffix="s">0s</span></p>
+        <p class="mt-1 text-xs text-ink/55 sm:text-sm">to get matched</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="px-5 py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="section-eyebrow reveal text-center">How it works</p>
+      <h2 class="reveal mt-2 text-center font-display text-3xl font-bold text-ink" data-delay="60">Three steps, no wahala.</h2>
+
+      <div class="relative mt-10 grid gap-5 sm:grid-cols-3">
+        <div class="hidden sm:block absolute left-0 right-0 top-[4.25rem] h-px bg-gradient-to-r from-transparent via-ink/15 to-transparent"></div>
+
+        <div class="card reveal p-6" data-delay="0">
+          <p class="font-mono text-xs font-semibold text-emerald">STEP 1 OF 3</p>
+          <div class="mt-3 text-3xl transition-transform duration-300 group-hover:scale-110">📝</div>
+          <h3 class="mt-3 font-display text-lg font-bold">Tell us about you</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink/65">Your level, field of study, state, and what you're looking for — one short form.</p>
+        </div>
+        <div class="card reveal p-6" data-delay="120">
+          <p class="font-mono text-xs font-semibold text-gold-deep">STEP 2 OF 3</p>
+          <div class="mt-3 text-3xl">🎯</div>
+          <h3 class="mt-3 font-display text-lg font-bold">Get matched instantly</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink/65">We filter local and international opportunities down to the ones you actually qualify for.</p>
+        </div>
+        <div class="card reveal p-6" data-delay="240">
+          <p class="font-mono text-xs font-semibold text-coral">STEP 3 OF 3</p>
+          <div class="mt-3 text-3xl">📲</div>
+          <h3 class="mt-3 font-display text-lg font-bold">Never miss a deadline</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink/65">Save what you like, and we'll ping you on WhatsApp or email before applications close.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY OPTIVANCE / TESTIMONIALS ============ -->
+  <section class="bg-paper-dim px-5 py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="section-eyebrow reveal text-center">Why students choose us</p>
+      <h2 class="reveal mt-2 text-center font-display text-3xl font-bold text-ink" data-delay="60">Built around how Nigerian students actually search.</h2>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-3">
+        <div class="card reveal p-6">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-soft text-emerald-deep">💬</div>
+          <p class="mt-4 text-sm leading-relaxed text-ink/75">"I found my WAEC-backed scholarship in one afternoon — the WhatsApp reminder saved my deadline."</p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald text-xs font-bold text-white">A</span>
+            <div>
+              <p class="text-xs font-semibold text-ink">Amaka O.</p>
+              <p class="text-[11px] text-ink/50">Undergraduate, Lagos</p>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal p-6" data-delay="120">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-soft text-gold-deep">🎯</div>
+          <p class="mt-4 text-sm leading-relaxed text-ink/75">"The quiz actually understood I was a 'recent graduate' looking for fellowships — matches felt relevant, not generic."</p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gold text-xs font-bold text-ink">C</span>
+            <div>
+              <p class="text-xs font-semibold text-ink">Chidi N.</p>
+              <p class="text-[11px] text-ink/50">Recent graduate, Enugu</p>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal p-6" data-delay="240">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-soft text-violet">🌍</div>
+          <p class="mt-4 text-sm leading-relaxed text-ink/75">"Didn't know Chevening even applied to my course. Saving opportunities and coming back later just works."</p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-violet text-xs font-bold text-white">B</span>
+            <div>
+              <p class="text-xs font-semibold text-ink">Blessing U.</p>
+              <p class="text-[11px] text-ink/50">Postgraduate, Rivers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTITUTIONS CTA ============ -->
+  <section class="px-5 pb-20 pt-4">
+    <div class="reveal-scale relative mx-auto max-w-5xl overflow-hidden rounded-card bg-ink px-6 py-12 text-paper sm:px-12">
+      <div class="blob -right-10 -top-10 h-56 w-56 bg-gold/20"></div>
+      <div class="blob -left-16 bottom-0 h-56 w-56 bg-emerald/20" style="animation-delay:-7s"></div>
+      <div class="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div>
+          <p class="section-eyebrow text-gold">For institutions & providers</p>
+          <h2 class="mt-2 max-w-md font-display text-2xl font-bold sm:text-3xl">
+            Running a scholarship, internship or program?
+          </h2>
+          <p class="mt-3 max-w-md text-sm text-paper/70">
+            Reach thousands of qualified Nigerian students actively looking — for free, while we're testing.
+          </p>
+        </div>
+        <a href="/for-institutions" class="btn-gold w-full shrink-0 sm:w-auto">List your opportunity</a>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer', { subscribed: subscribed }) %>
+</body>
+</html>

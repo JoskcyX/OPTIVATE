@@ -1,0 +1,77 @@
+<footer class="relative mt-24 overflow-hidden border-t border-ink/10 bg-ink text-paper">
+  <div class="blob -right-20 -top-20 h-72 w-72 bg-emerald/20"></div>
+  <div class="blob -left-24 bottom-0 h-72 w-72 bg-gold/10" style="animation-delay: -6s"></div>
+
+  <div class="relative mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div class="reveal">
+        <p class="section-eyebrow text-gold">Don't miss the next one</p>
+        <h3 class="mt-2 max-w-md font-display text-2xl font-bold">
+          Get new opportunities dropped straight into your WhatsApp or inbox.
+        </h3>
+        <p class="mt-3 max-w-md text-sm text-paper/70">
+          No spam, no long forms — just deadlines worth knowing about, picked for Nigerian students.
+        </p>
+
+        <% if (typeof subscribed !== 'undefined' && subscribed) { %>
+          <div class="mt-5 inline-flex items-center gap-2 rounded-2xl bg-emerald/20 px-4 py-3 text-sm font-medium text-emerald-soft animate-scaleIn">
+            ✓ You're on the list — we'll be in touch.
+          </div>
+        <% } else { %>
+        <form action="/subscribe" method="POST" class="mt-6 flex flex-col gap-3 sm:flex-row sm:max-w-md">
+          <label class="sr-only" for="footer-whatsapp">WhatsApp number</label>
+          <input
+            id="footer-whatsapp"
+            type="tel"
+            name="whatsapp_number"
+            placeholder="WhatsApp number (preferred)"
+            class="w-full rounded-2xl border-2 border-paper/15 bg-white/5 px-4 py-3 text-sm text-paper placeholder:text-paper/45 transition-colors focus:border-gold focus:outline-none"
+          />
+          <button type="submit" class="btn-gold whitespace-nowrap !py-3">Notify me</button>
+        </form>
+        <details class="mt-3 text-xs text-paper/60">
+          <summary class="cursor-pointer select-none hover:text-paper/90">Prefer email instead?</summary>
+          <form action="/subscribe" method="POST" class="mt-3 flex flex-col gap-3 sm:flex-row sm:max-w-md">
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              class="w-full rounded-2xl border-2 border-paper/15 bg-white/5 px-4 py-3 text-sm text-paper placeholder:text-paper/45 transition-colors focus:border-gold focus:outline-none"
+            />
+            <button type="submit" class="btn-secondary whitespace-nowrap !py-3 !text-ink">Notify me</button>
+          </form>
+        </details>
+        <% } %>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 text-sm text-paper/70 md:justify-items-end">
+        <div>
+          <p class="font-display text-xs font-semibold uppercase tracking-widest text-paper/40">Students</p>
+          <ul class="mt-3 space-y-2">
+            <li><a href="/quiz" class="transition-colors hover:text-gold">Take the quiz</a></li>
+            <li><a href="/matches" class="transition-colors hover:text-gold">My matches</a></li>
+            <li><a href="/saved" class="transition-colors hover:text-gold">Saved opportunities</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display text-xs font-semibold uppercase tracking-widest text-paper/40">Providers</p>
+          <ul class="mt-3 space-y-2">
+            <li><a href="/for-institutions" class="transition-colors hover:text-gold">List an opportunity</a></li>
+            <li><a href="/admin/opportunities" class="transition-colors hover:text-gold">Admin: opportunities</a></li>
+            <li><a href="/admin/leads" class="transition-colors hover:text-gold">Admin: submissions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-paper/10 pt-6 text-xs text-paper/40 sm:flex-row sm:items-center">
+      <p class="flex items-center gap-2">
+        <span class="flex h-5 w-5 items-center justify-center rounded-md bg-brand-gradient text-[10px] font-extrabold text-paper">O</span>
+        OPTIVANCE · built for Nigerian students 🇳🇬
+      </p>
+      <p>Test data — not a live application service.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>

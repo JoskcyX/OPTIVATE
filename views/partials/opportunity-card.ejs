@@ -1,0 +1,94 @@
+<%
+// locals expected: opp, isSaved
+const typeStyles = {
+  scholarship: "bg-emerald-soft text-emerald-deep",
+  internship: "bg-gold-soft text-gold-deep",
+  fellowship: "bg-ink text-paper",
+  conference: "bg-coral-soft text-coral",
+  seminar: "bg-coral-soft text-coral",
+  webinar: "bg-violet-soft text-violet",
+};
+const typeLabels = {
+  scholarship: "Scholarship",
+  internship: "Internship",
+  fellowship: "Fellowship",
+  conference: "Conference",
+  seminar: "Seminar",
+  webinar: "Webinar",
+};
+const urgency = urgencyInfo(opp.application_deadline);
+const urgencyStyles = {
+  critical: "bg-coral text-white animate-pulseSoft",
+  soon: "bg-gold text-ink",
+  upcoming: "bg-gold-soft text-gold-deep",
+  relaxed: "bg-emerald-soft text-emerald-deep",
+  closed: "bg-ink/10 text-ink/50",
+  none: "bg-ink/10 text-ink/50",
+};
+const isVerified = opp.verification_status === "verified";
+%>
+<article class="card group flex h-full flex-col p-5 sm:p-6">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="chip <%= typeStyles[opp.type] || 'bg-ink/5 text-ink' %>"><%= typeLabels[opp.type] || opp.type %></span>
+      <span class="chip <%= opp.country_scope === 'Nigeria' ? 'bg-emerald/10 text-emerald-deep' : 'bg-ink/5 text-ink' %>">
+        <%= opp.country_scope === 'Nigeria' ? '🇳🇬 Local' : '🌍 International' %>
+      </span>
+    </div>
+    <span class="chip shrink-0 <%= urgencyStyles[urgency.tier] %>" title="Application deadline: <%= formatHumanDate(opp.application_deadline) %>">
+      <%= urgency.label %>
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-lg font-bold leading-snug text-ink transition-colors duration-200 group-hover:text-emerald-deep">
+    <%= opp.title %>
+  </h3>
+  <p class="mt-1 text-sm font-medium text-slateink"><%= opp.provider_name %></p>
+
+  <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">
+    <%= opp.description %>
+  </p>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+    <% if (opp.funding_amount) { %>
+      <span class="chip bg-paper-dim text-ink/70">💰 <%= opp.funding_amount %></span>
+    <% } %>
+    <% if (opp.is_fully_funded) { %>
+      <span class="chip bg-emerald-soft text-emerald-deep">Fully funded</span>
+    <% } %>
+    <span class="chip <%= isVerified ? 'bg-emerald text-white' : 'bg-ink/5 text-ink/60' %>">
+      <%= isVerified ? '✓ Verified' : '🔎 Found by research' %>
+    </span>
+  </div>
+
+  <div class="mt-3 text-xs font-mono text-ink/45">
+    Deadline: <%= formatHumanDate(opp.application_deadline) %>
+  </div>
+
+  <div class="mt-5 flex items-center gap-2 pt-1">
+    <a
+      href="<%= opp.application_url %>"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-primary flex-1 !py-2.5 !text-sm"
+    >
+      Apply
+      <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+    </a>
+    <% if (typeof profile !== 'undefined' && profile) { %>
+      <% if (isSaved) { %>
+        <form action="/unsave/<%= opp.id %>" method="POST">
+          <button type="submit" data-heart-btn aria-label="Remove from saved" class="flex h-11 w-11 items-center justify-center rounded-chip border-2 border-emerald bg-emerald-soft text-lg text-emerald transition-transform duration-200 active:scale-90">
+            ♥
+          </button>
+        </form>
+      <% } else { %>
+        <form action="/save/<%= opp.id %>" method="POST">
+          <button type="submit" data-heart-btn aria-label="Save opportunity" class="flex h-11 w-11 items-center justify-center rounded-chip border-2 border-ink/15 bg-white text-lg text-ink/40 transition-all duration-200 hover:border-coral/40 hover:text-coral active:scale-90">
+            ♡
+          </button>
+        </form>
+      <% } %>
+    <% } %>
+  </div>
+</article>

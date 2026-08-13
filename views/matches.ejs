@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Your matches — OPTIVANCE' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="relative overflow-hidden border-b border-ink/10 bg-white px-5 py-10">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-eyebrow reveal">Matched for you</p>
+      <h1 class="reveal mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <%= matches.length %> opportunit<%= matches.length === 1 ? 'y' : 'ies' %> found
+      </h1>
+      <div class="reveal mt-4 flex flex-wrap gap-2 text-xs" data-delay="100">
+        <span class="chip bg-ink/5 text-ink/70">🎓 <%= profile.education_level %></span>
+        <span class="chip bg-ink/5 text-ink/70">📚 <%= profile.field_of_study %></span>
+        <span class="chip bg-ink/5 text-ink/70">📍 <%= profile.state %></span>
+        <a href="/quiz" class="chip border-2 border-dashed border-ink/20 text-ink/50 transition-colors hover:border-emerald hover:text-emerald">Edit preferences ✎</a>
+      </div>
+      <% if (relaxed) { %>
+        <p class="reveal mt-4 rounded-2xl bg-gold-soft px-4 py-3 text-sm text-gold-deep" data-delay="150">
+          We widened the search a little on field of study so you'd still see relevant results.
+        </p>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="px-5 py-10">
+    <div class="mx-auto max-w-6xl">
+      <% if (matches.length === 0) { %>
+        <div class="card reveal-scale mx-auto max-w-lg p-10 text-center">
+          <div class="text-4xl">🧭</div>
+          <h2 class="mt-4 font-display text-xl font-bold">No matches yet — that's fixable.</h2>
+          <p class="mt-2 text-sm text-ink/60">Try widening your preferences, or check back soon as we add new opportunities every week.</p>
+          <a href="/quiz" class="btn-primary mt-6 inline-flex">Adjust my preferences</a>
+        </div>
+      <% } else { %>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <% matches.forEach(function(opp, i) { %>
+            <div class="reveal h-full" data-delay="<%= Math.min(i, 6) * 60 %>">
+              <%- include('partials/opportunity-card', { opp, isSaved: savedIds.has(opp.id), profile }) %>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

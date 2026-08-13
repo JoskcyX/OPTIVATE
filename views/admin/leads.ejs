@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Admin: submissions' }) %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <section class="px-5 py-10">
+    <div class="mx-auto max-w-7xl space-y-12">
+      <p class="section-eyebrow">Internal — not linked for end users</p>
+
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Provider leads (<%= providerLeads.length %>)</h2>
+        <div class="mt-4 overflow-x-auto rounded-card bg-white shadow-card">
+          <table class="w-full min-w-[800px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/10 bg-ink/5 text-xs font-mono uppercase tracking-wide text-ink/50">
+                <th class="px-4 py-3">Organisation</th>
+                <th class="px-4 py-3">Type</th>
+                <th class="px-4 py-3">Contact</th>
+                <th class="px-4 py-3">Wants to list</th>
+                <th class="px-4 py-3">Message</th>
+                <th class="px-4 py-3">Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (providerLeads.length === 0) { %>
+                <tr><td class="px-4 py-6 text-ink/40" colspan="6">No provider submissions yet.</td></tr>
+              <% } %>
+              <% providerLeads.forEach(function(l) { %>
+                <tr class="border-b border-ink/5 align-top hover:bg-paper-dim/40">
+                  <td class="px-4 py-3 font-medium"><%= l.org_name %></td>
+                  <td class="px-4 py-3"><%= l.org_type %></td>
+                  <td class="px-4 py-3 text-xs text-ink/60"><%= l.contact_email || '' %><br/><%= l.contact_phone || '' %></td>
+                  <td class="max-w-[200px] px-4 py-3 text-xs text-ink/60"><%= l.wants_to_list || '—' %></td>
+                  <td class="max-w-[240px] px-4 py-3 text-xs text-ink/60"><%= l.message || '—' %></td>
+                  <td class="px-4 py-3 font-mono text-xs text-ink/40"><%= l.created_at %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Student quiz submissions (<%= studentProfiles.length %>)</h2>
+        <div class="mt-4 overflow-x-auto rounded-card bg-white shadow-card">
+          <table class="w-full min-w-[900px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/10 bg-ink/5 text-xs font-mono uppercase tracking-wide text-ink/50">
+                <th class="px-4 py-3">Contact</th>
+                <th class="px-4 py-3">Level</th>
+                <th class="px-4 py-3">Field</th>
+                <th class="px-4 py-3">State</th>
+                <th class="px-4 py-3">Interested in</th>
+                <th class="px-4 py-3">Scope</th>
+                <th class="px-4 py-3">Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (studentProfiles.length === 0) { %>
+                <tr><td class="px-4 py-6 text-ink/40" colspan="7">No quiz submissions yet.</td></tr>
+              <% } %>
+              <% studentProfiles.forEach(function(p) { %>
+                <tr class="border-b border-ink/5 align-top hover:bg-paper-dim/40">
+                  <td class="px-4 py-3 text-xs text-ink/60"><%= p.whatsapp_number || p.email || '—' %></td>
+                  <td class="px-4 py-3"><%= p.education_level %></td>
+                  <td class="px-4 py-3"><%= p.field_of_study %></td>
+                  <td class="px-4 py-3"><%= p.state %></td>
+                  <td class="px-4 py-3 text-xs text-ink/60"><%= p.interested_types %></td>
+                  <td class="px-4 py-3 text-xs text-ink/60">
+                    <%= [p.wants_local ? 'Local' : null, p.wants_international ? 'International' : null].filter(Boolean).join(' + ') %>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-xs text-ink/40"><%= p.created_at %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-extrabold text-ink">Footer subscribers (<%= subscribers.length %>)</h2>
+        <div class="mt-4 overflow-x-auto rounded-card bg-white shadow-card">
+          <table class="w-full min-w-[500px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/10 bg-ink/5 text-xs font-mono uppercase tracking-wide text-ink/50">
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">WhatsApp</th>
+                <th class="px-4 py-3">Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (subscribers.length === 0) { %>
+                <tr><td class="px-4 py-6 text-ink/40" colspan="3">No subscribers yet.</td></tr>
+              <% } %>
+              <% subscribers.forEach(function(s) { %>
+                <tr class="border-b border-ink/5 hover:bg-paper-dim/40">
+                  <td class="px-4 py-3"><%= s.email || '—' %></td>
+                  <td class="px-4 py-3"><%= s.whatsapp_number || '—' %></td>
+                  <td class="px-4 py-3 font-mono text-xs text-ink/40"><%= s.created_at %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

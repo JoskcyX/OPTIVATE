@@ -1,0 +1,59 @@
+<header id="site-header" class="sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-lg">
+  <div class="nav-inner mx-auto flex max-w-6xl items-center justify-between px-5 py-4 transition-[padding] duration-300">
+    <a href="/" class="group flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-ink">
+      <span class="logo-mark transition-transform duration-300 ease-bounce group-hover:scale-105 group-hover:rotate-[-6deg]">
+        <span class="font-display text-base font-extrabold">O</span>
+        <span class="absolute inset-0 rounded-xl ring-2 ring-white/20"></span>
+      </span>
+      <span>OPTI<span class="text-emerald-deep">VANCE</span></span>
+    </a>
+
+    <nav class="hidden items-center gap-8 font-body text-sm font-medium sm:flex">
+      <a href="/matches" class="nav-link <%= currentPath === '/matches' ? 'is-active' : '' %>">Matches</a>
+      <a href="/saved" class="nav-link <%= currentPath === '/saved' ? 'is-active' : '' %>">Saved</a>
+      <a href="/for-institutions" class="nav-link <%= currentPath === '/for-institutions' ? 'is-active' : '' %>">For institutions</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/quiz" class="hidden rounded-chip bg-ink px-5 py-2.5 font-display text-sm font-semibold text-paper transition-all duration-300 ease-bounce hover:-translate-y-0.5 hover:bg-emerald-deep hover:shadow-glow active:translate-y-0 sm:inline-flex">
+        Find opportunities
+      </a>
+      <!-- Mobile hamburger -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        class="relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/10 bg-white transition-colors hover:border-emerald/40 sm:hidden"
+      >
+        <span class="sr-only">Menu</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile slide-in menu -->
+<div id="mobile-menu-backdrop" class="fixed inset-0 z-40 bg-ink/50 opacity-0 pointer-events-none transition-opacity duration-300 sm:hidden"></div>
+<aside
+  id="mobile-menu"
+  class="fixed right-0 top-0 z-50 flex h-full w-[80%] max-w-xs translate-x-full flex-col justify-between bg-ink px-6 py-6 text-paper shadow-2xl transition-transform duration-300 ease-bounce sm:hidden"
+>
+  <div>
+    <div class="flex items-center justify-between">
+      <span class="font-display text-lg font-extrabold">OPTI<span class="text-emerald-bright">VANCE</span></span>
+      <button id="mobile-menu-close" onclick="document.getElementById('mobile-menu-btn').click()" aria-label="Close menu" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#F7F4EA" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="mt-10 flex flex-col gap-1 font-display text-lg font-semibold">
+      <a href="/" class="rounded-xl px-3 py-3 transition-colors hover:bg-white/5 hover:text-emerald-bright">Home</a>
+      <a href="/matches" class="rounded-xl px-3 py-3 transition-colors hover:bg-white/5 hover:text-emerald-bright">Matches</a>
+      <a href="/saved" class="rounded-xl px-3 py-3 transition-colors hover:bg-white/5 hover:text-emerald-bright">Saved</a>
+      <a href="/for-institutions" class="rounded-xl px-3 py-3 transition-colors hover:bg-white/5 hover:text-emerald-bright">For institutions</a>
+    </nav>
+  </div>
+  <a href="/quiz" class="btn-primary w-full !py-3.5">Find opportunities for me →</a>
+</aside>

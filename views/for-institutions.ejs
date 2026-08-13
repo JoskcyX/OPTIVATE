@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'List your opportunity — OPTIVANCE' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="px-5 py-10 sm:py-14">
+    <div class="mx-auto max-w-2xl">
+
+      <% if (submitted) { %>
+        <div class="card animate-scaleIn p-10 text-center">
+          <div class="text-4xl">✅</div>
+          <h1 class="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">Thanks — we've got it.</h1>
+          <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink/65">
+            Our team will review your submission and reach out about listing it in front of Nigerian students.
+            This is a test build, so response times may vary while we validate demand.
+          </p>
+          <a href="/" class="btn-primary mt-6 inline-flex">Back to home</a>
+        </div>
+      <% } else { %>
+
+        <p class="section-eyebrow reveal">For institutions & providers</p>
+        <h1 class="reveal mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Reach students who are actually looking.</h1>
+        <p class="reveal mt-2 text-sm text-ink/60" data-delay="80">Tell us about your organisation and what you'd like to list — no cost while we're testing.</p>
+
+        <% if (errors && errors.length) { %>
+          <div class="mt-6 animate-scaleIn rounded-2xl border-2 border-coral/30 bg-coral-soft px-5 py-4 text-sm text-coral">
+            <p class="font-display font-semibold">Please check the following:</p>
+            <ul class="mt-1 list-inside list-disc space-y-0.5">
+              <% errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form action="/for-institutions" method="POST" class="mt-8 space-y-5">
+          <div class="card reveal p-5 sm:p-6">
+            <label class="field-label" for="org_name">Organisation name</label>
+            <input id="org_name" type="text" name="org_name" value="<%= old.org_name || '' %>" placeholder="e.g. Lagos State Scholarship Board" class="input-field" required />
+          </div>
+
+          <div class="card reveal p-5 sm:p-6" data-delay="60">
+            <p class="field-label">Organisation type</p>
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <% providerTypes.forEach(function(t) { %>
+                <label class="choice-tile !text-xs sm:!text-sm">
+                  <input type="radio" name="org_type" value="<%= t %>" class="sr-only" <%= old.org_type === t ? 'checked' : '' %> required />
+                  <%= t %>
+                </label>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="card reveal grid gap-4 p-5 sm:grid-cols-2 sm:p-6" data-delay="120">
+            <div>
+              <label class="field-label" for="contact_email">Contact email</label>
+              <input id="contact_email" type="email" name="contact_email" value="<%= old.contact_email || '' %>" placeholder="you@organisation.org" class="input-field" />
+            </div>
+            <div>
+              <label class="field-label" for="contact_phone">Contact phone / WhatsApp</label>
+              <input id="contact_phone" type="tel" name="contact_phone" value="<%= old.contact_phone || '' %>" placeholder="e.g. 0803 123 4567" class="input-field" />
+            </div>
+          </div>
+
+          <div class="card reveal p-5 sm:p-6" data-delay="180">
+            <label class="field-label" for="wants_to_list">What would you like to list?</label>
+            <input id="wants_to_list" type="text" name="wants_to_list" value="<%= old.wants_to_list || '' %>" placeholder="e.g. A 3-month paid internship for finance undergraduates" class="input-field" />
+          </div>
+
+          <div class="card reveal p-5 sm:p-6" data-delay="240">
+            <label class="field-label" for="message">Anything else we should know?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Optional — tell us more about your program" class="input-field resize-none"><%= old.message || '' %></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full !py-4 !text-base">Submit for review</button>
+        </form>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

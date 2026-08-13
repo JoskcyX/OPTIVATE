@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Find your matches — OPTIVANCE' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <!-- sticky progress bar -->
+  <div class="sticky top-[65px] z-30 h-1.5 w-full bg-ink/5">
+    <div id="quiz-progress-bar" class="h-full w-0 bg-brand-gradient transition-[width] duration-500 ease-out"></div>
+  </div>
+
+  <section class="px-5 py-10 sm:py-14">
+    <div class="mx-auto max-w-2xl">
+      <div class="flex items-center justify-between">
+        <p class="section-eyebrow">6 quick questions</p>
+        <p id="quiz-progress-label" class="font-mono text-xs font-semibold text-emerald">0% complete</p>
+      </div>
+      <h1 class="reveal mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Let's find what fits you.</h1>
+      <p class="reveal mt-2 text-sm text-ink/60">Under 90 seconds. Nothing here locks you in — you can retake this anytime.</p>
+
+      <% if (errors && errors.length) { %>
+        <div class="mt-6 animate-scaleIn rounded-2xl border-2 border-coral/30 bg-coral-soft px-5 py-4 text-sm text-coral">
+          <p class="font-display font-semibold">Please check the following:</p>
+          <ul class="mt-1 list-inside list-disc space-y-0.5">
+            <% errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form id="quiz-form" action="/quiz" method="POST" class="mt-8 space-y-8">
+
+        <!-- Q1: current status -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="0">
+          <p class="field-label text-base">1. What's your current status?</p>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <% levels.forEach(function(lvl) { %>
+              <label class="choice-tile">
+                <input type="radio" name="education_level" value="<%= lvl.value %>" class="sr-only" <%= old.education_level === lvl.value ? 'checked' : '' %> required />
+                <%= lvl.label %>
+              </label>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Q2: field of study -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="60">
+          <label class="field-label text-base" for="field_of_study">2. Field of study or interest</label>
+          <select id="field_of_study" name="field_of_study" class="input-field" required onchange="document.getElementById('other-field-wrap').classList.toggle('hidden', this.value !== 'Other')">
+            <option value="" disabled <%= !old.field_of_study ? 'selected' : '' %>>Select a field</option>
+            <% fields.forEach(function(f) { %>
+              <option value="<%= f %>" <%= old.field_of_study === f ? 'selected' : '' %>><%= f %></option>
+            <% }) %>
+          </select>
+          <div id="other-field-wrap" class="mt-3 <%= old.field_of_study === 'Other' ? '' : 'hidden' %>">
+            <input type="text" name="field_of_study_other" value="<%= old.field_of_study_other || '' %>" placeholder="Tell us your field" class="input-field" />
+          </div>
+        </div>
+
+        <!-- Q3: state -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="120">
+          <label class="field-label text-base" for="state">3. State of residence</label>
+          <p class="mb-2 -mt-1 text-xs text-ink/50">Some scholarships are state-specific, so this helps us match you correctly.</p>
+          <select id="state" name="state" class="input-field" required>
+            <option value="" disabled <%= !old.state ? 'selected' : '' %>>Select your state</option>
+            <% states.forEach(function(s) { %>
+              <option value="<%= s %>" <%= old.state === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Q4: looking for -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="180">
+          <p class="field-label text-base">4. What are you looking for?</p>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <% const uniqueTypes = [{value:'All', label:'All of these'}, ...Array.from(new Map(types.map(t => [t.label, t])).values())]; %>
+            <% uniqueTypes.forEach(function(t) { %>
+              <label class="choice-tile">
+                <input type="checkbox" name="interested_types" value="<%= t.value %>" class="sr-only" />
+                <%= t.label %>
+              </label>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Q5: scope -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="240">
+          <p class="field-label text-base">5. Local, international, or both?</p>
+          <div class="mt-3 grid grid-cols-3 gap-2.5">
+            <label class="choice-tile flex-col py-4">
+              <input type="radio" name="scope" value="local" class="sr-only" checked />
+              <span class="text-lg">🇳🇬</span>Local
+            </label>
+            <label class="choice-tile flex-col py-4">
+              <input type="radio" name="scope" value="international" class="sr-only" />
+              <span class="text-lg">🌍</span>International
+            </label>
+            <label class="choice-tile flex-col py-4">
+              <input type="radio" name="scope" value="both" class="sr-only" />
+              <span class="text-lg">✨</span>Both
+            </label>
+          </div>
+        </div>
+
+        <!-- Q6: contact preference -->
+        <div class="card reveal p-5 sm:p-6" data-quiz-step data-delay="300">
+          <p class="field-label text-base">6. How should we reach you?</p>
+          <p class="mb-3 -mt-1 text-xs text-ink/50">Most students prefer WhatsApp — up to you.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="relative flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-emerald/30 bg-emerald-soft px-3 py-3 text-center text-sm font-semibold text-emerald-deep transition-all duration-200 ease-bounce has-[:checked]:border-emerald has-[:checked]:ring-2 has-[:checked]:ring-emerald/40">
+              <input type="radio" name="contact_method" value="whatsapp" class="sr-only" checked onchange="toggleContact('whatsapp')" />
+              💬 WhatsApp
+            </label>
+            <label class="choice-tile">
+              <input type="radio" name="contact_method" value="email" class="sr-only" onchange="toggleContact('email')" />
+              ✉️ Email
+            </label>
+          </div>
+          <div class="mt-3">
+            <input id="contact-whatsapp" type="tel" name="whatsapp_number" value="<%= old.whatsapp_number || '' %>" placeholder="e.g. 0803 123 4567" class="input-field" />
+            <input id="contact-email" type="email" name="email" value="<%= old.email || '' %>" placeholder="you@example.com" class="input-field hidden" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary w-full !py-4 !text-base">
+          Show my matches →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    function toggleContact(method) {
+      document.getElementById('contact-whatsapp').classList.toggle('hidden', method !== 'whatsapp');
+      document.getElementById('contact-email').classList.toggle('hidden', method !== 'email');
+    }
+  </script>
+</body>
+</html>

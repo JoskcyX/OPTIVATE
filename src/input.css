@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+  }
+  ::selection {
+    @apply bg-gold-soft text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid #17B368;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 18, 32, 0.18);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-chip bg-brand-gradient bg-[length:160%_160%] px-6 py-3.5 font-display font-semibold text-paper shadow-glow transition-all duration-300 ease-bounce hover:-translate-y-0.5 hover:bg-[position:100%_0] hover:shadow-glow active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-chip border-2 border-ink/15 bg-white px-6 py-3.5 font-display font-semibold text-ink transition-all duration-300 ease-bounce hover:-translate-y-0.5 hover:border-emerald/40 hover:text-emerald-deep hover:shadow-soft active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-chip bg-gold-gradient bg-[length:160%_160%] px-6 py-3.5 font-display font-semibold text-ink shadow-glowGold transition-all duration-300 ease-bounce hover:-translate-y-0.5 hover:bg-[position:100%_0] active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-chip border-2 border-paper/20 bg-white/5 px-6 py-3.5 font-display font-semibold text-paper backdrop-blur transition-all duration-300 ease-bounce hover:-translate-y-0.5 hover:border-paper/40 hover:bg-white/10 active:translate-y-0;
+  }
+  .card {
+    @apply rounded-card bg-white shadow-card ring-1 ring-ink/5 transition-all duration-300 ease-bounce hover:-translate-y-1 hover:shadow-cardHover;
+  }
+  .card-flat {
+    @apply rounded-card bg-white shadow-card ring-1 ring-ink/5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-chip px-3 py-1 text-xs font-mono font-medium tracking-wide;
+  }
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-ink/10 bg-white px-4 py-3.5 font-body text-ink placeholder:text-slateink/60 transition-all duration-200 focus:-translate-y-0.5 focus:border-emerald focus:shadow-soft focus:outline-none;
+  }
+  .field-label {
+    @apply mb-2 block font-display text-sm font-semibold text-ink;
+  }
+  .section-eyebrow {
+    @apply font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald;
+  }
+
+  /* ---- Reveal-on-scroll: JS toggles .is-visible via IntersectionObserver ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-scale.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* ---- Logo mark ---- */
+  .logo-mark {
+    @apply relative flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-paper shadow-glow;
+  }
+
+  /* ---- Nav link with animated underline ---- */
+  .nav-link {
+    @apply relative py-1 text-ink/75 transition-colors duration-200 hover:text-ink;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-[2px] w-0 bg-emerald-bright transition-all duration-300 ease-bounce;
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    @apply w-full;
+  }
+  .nav-link.is-active {
+    @apply text-emerald-deep font-semibold;
+  }
+
+  /* ---- Choice chip (quiz radio/checkbox tiles) ---- */
+  .choice-tile {
+    @apply relative flex cursor-pointer items-center justify-center rounded-2xl border-2 border-ink/10 px-3 py-3 text-center text-sm font-medium text-ink/75 transition-all duration-200 ease-bounce hover:-translate-y-0.5 hover:border-emerald/30 has-[:checked]:-translate-y-0.5 has-[:checked]:border-emerald has-[:checked]:bg-emerald-soft has-[:checked]:font-semibold has-[:checked]:text-emerald-deep has-[:checked]:shadow-soft;
+  }
+
+  /* ---- Shimmer skeleton / badge ---- */
+  .shimmer-text {
+    background: linear-gradient(90deg, #17B368 0%, #F2A93B 50%, #17B368 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+
+  /* ---- Floating decorative blobs ---- */
+  .blob {
+    @apply pointer-events-none absolute rounded-full blur-3xl animate-blobMove;
+  }
+
+  /* ---- Sticky header scroll state ---- */
+  #site-header {
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, padding 0.3s ease;
+  }
+  #site-header.nav-scrolled {
+    @apply shadow-soft;
+  }
+  #site-header.nav-scrolled .nav-inner {
+    @apply py-3;
+  }
+}

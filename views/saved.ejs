@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Saved — OPTIVANCE' }) %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <section class="border-b border-ink/10 bg-white px-5 py-10">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-eyebrow reveal">Your shortlist</p>
+      <h1 class="reveal mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <%= saved.length %> saved opportunit<%= saved.length === 1 ? 'y' : 'ies' %>
+      </h1>
+      <p class="reveal mt-2 text-sm text-ink/60" data-delay="80">Keep an eye on the deadline chips — they get more urgent as the date approaches.</p>
+    </div>
+  </section>
+
+  <section class="px-5 py-10">
+    <div class="mx-auto max-w-6xl">
+      <% if (saved.length === 0) { %>
+        <div class="card reveal-scale mx-auto max-w-lg p-10 text-center">
+          <div class="text-4xl">♡</div>
+          <h2 class="mt-4 font-display text-xl font-bold">Nothing saved yet.</h2>
+          <p class="mt-2 text-sm text-ink/60">Tap the heart on any opportunity in your matches to keep it here.</p>
+          <a href="/matches" class="btn-primary mt-6 inline-flex">View my matches</a>
+        </div>
+      <% } else { %>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <% saved.forEach(function(opp, i) { %>
+            <div class="reveal h-full" data-delay="<%= Math.min(i, 6) * 60 %>">
+              <%- include('partials/opportunity-card', { opp, isSaved: true, profile }) %>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
